@@ -1,0 +1,40 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1
+      author: CursoAxity
+      changes:
+        - createTable:
+            tableName: tourist
+            columns:
+              - column:
+                  name: id
+                  type: varchar(50)
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: name
+                  type: varchar(255)
+              - column:
+                  name: dinero_inicial
+                  type: double
+              - column:
+                  name: presupuesto_actual
+                  type: double
+              - column:
+                  name: total_gastado
+                  type: double
+              - column:
+                  name: satisfaccion
+                  type: int
+              - column:
+                  name: pasa_entrada
+                  type: int
+              - column:
+                  name: pasa_salida
+                  type: int
+                  constraints:
+                    nullable: true
+      rollback:
+        - dropTable:
+            tableName: tourist
